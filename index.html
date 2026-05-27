@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soko Yetu — App Update Notice</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 48px;
+  font-family: 'Barlow', sans-serif;
+}
+
+.label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: #555;
+  margin-bottom: 16px; text-align: center;
+}
+
+/* ═══ POSTER CARD ═══ */
+.poster {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+  background: #FFD700;
+}
+
+/* ── TOP HEADER ── */
+.top-bar {
+  background: #1A5C2A;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-brand {
+  font-family: 'Bebas Neue';
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #FFD700;
+}
+
+.top-badge {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,215,0,0.6);
+  border: 1px solid rgba(255,215,0,0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ── HERO HEADLINE ── */
+.hero {
+  background: #FFD700;
+  padding: 24px 24px 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(26,92,42,0.08);
+}
+
+.hero-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.hero-icon { font-size: 40px; flex-shrink: 0; }
+
+.hero-text {}
+
+.hero-greeting {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #1A5C2A;
+  margin-bottom: 2px;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue';
+  font-size: 42px;
+  line-height: 0.92;
+  letter-spacing: 2px;
+  color: #0D3318;
+}
+
+.hero-sub {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1A5C2A;
+  line-height: 1.5;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: rgba(26,92,42,0.1);
+  border-left: 3px solid #1A5C2A;
+  border-radius: 0 8px 8px 0;
+}
+
+.hero-sub strong { color: #0D3318; }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 2px;
+  background: linear-gradient(90deg, #1A5C2A, rgba(26,92,42,0.2));
+  margin: 0 24px;
+}
+
+/* ── STEPS ── */
+.steps {
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #FFD700;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.step-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1A5C2A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(26,92,42,0.3);
+  position: relative;
+}
+
+.step-icon { font-size: 20px; }
+
+.step-num {
+  position: absolute;
+  top: -4px; right: -4px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #0D3318;
+  border: 2px solid #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  color: #FFD700;
+  line-height: 1;
+}
+
+.step-connector {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 14px;
+  background: repeating-linear-gradient(180deg, #1A5C2A 0px, #1A5C2A 4px, transparent 4px, transparent 8px);
+}
+
+.step:last-child .step-connector { display: none; }
+
+.step-content { flex: 1; padding-top: 2px; }
+
+.step-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #0D3318;
+  margin-bottom: 3px;
+}
+
+.step-desc {
+  font-size: 13px;
+  font-weight: 400;
+  color: #1A3D20;
+  line-height: 1.5;
+}
+
+/* ── IOS SECTION ── */
+.ios-section {
+  margin: 4px 22px 16px;
+  background: #1A5C2A;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ios-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+
+.ios-content {}
+
+.ios-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #FFD700;
+  margin-bottom: 4px;
+}
+
+.ios-desc {
+  font-size: 12px;
+  color: rgba(255,215,0,0.75);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.ios-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,215,0,0.15);
+  border: 1px solid rgba(255,215,0,0.3);
+  border-radius: 6px;
+  padding: 7px 12px;
+}
+
+.ios-link-icon { font-size: 14px; }
+
+.ios-link-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFD700;
+  letter-spacing: 0.5px;
+}
+
+/* ── FOOTER ── */
+.poster-foot {
+  background: #0D3318;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.foot-heart { font-size: 28px; flex-shrink: 0; }
+
+.foot-text {}
+
+.foot-thanks {
+  font-size: 12px;
+  color: rgba(255,215,0,0.6);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.foot-company {
+  font-family: 'Bebas Neue';
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #FFD700;
+  line-height: 1;
+}
+
+/* ── WATERMARK ── */
+.watermark {
+  text-align: center;
+  padding: 10px 0 14px;
+  background: #0D3318;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,215,0,0.2);
+}
+
+/* ── HINT ── */
+.hint {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: #333;
+  text-align: center; margin-top: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="label">Soko Yetu · App Update Notice · Buphagus Bridge Ltd</div>
+
+<div class="poster">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-brand">SOKO YETU</div>
+    <div class="top-badge">Important Notice</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-row">
+      <div class="hero-icon">📢</div>
+      <div class="hero-text">
+        <div class="hero-greeting">Dear Customers,</div>
+        <div class="hero-title">APP<br>UPDATE</div>
+      </div>
+    </div>
+    <div class="hero-sub">
+      Kindly <strong>uninstall the old Soko Yetu App</strong> and reinstall the latest version from the <strong>Google Play Store</strong>.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEPS -->
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-icon-wrap">
+        <span class="step-icon">👤</span>
+        <span class="step-num">1</span>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Login</div>
+        <div class="step-desc">After installation, enter your registered phone number to log in.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-icon-wrap">
+        <span class="step-icon">🔐</span>
+        <span class="step-num">2</span>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Forgot PIN?</div>
+        <div class="step-desc">Tap <strong>"Forgot PIN"</strong> to receive a new PIN via SMS instantly.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-icon-wrap">
+        <span class="step-icon">🔑</span>
+        <span class="step-num">3</span>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Login & Save Password</div>
+        <div class="step-desc">Log in using the new PIN and save your password for easier access next time.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-icon-wrap">
+        <span class="step-icon">🛒</span>
+        <span class="step-num">4</span>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Continue Ordering</div>
+        <div class="step-desc">Place your orders on Soko Yetu daily from <strong>8:00 AM to 10:00 PM</strong>.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- iOS SECTION -->
+  <div class="ios-section">
+    <div class="ios-icon"></div>
+    <div class="ios-content">
+      <div class="ios-title">iPhone / iOS Users</div>
+      <div class="ios-desc">Access Soko Yetu directly via your browser using the link below:</div>
+      <div class="ios-link">
+        <span class="ios-link-icon">🌐</span>
+        <span class="ios-link-text">https://www.sokoyetu.shop/</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="poster-foot">
+    <div class="foot-heart">🤝</div>
+    <div class="foot-text">
+      <div class="foot-thanks">Thank you for choosing</div>
+      <div class="foot-company">Buphagus Bridge Limited</div>
+    </div>
+  </div>
+
+  <!-- WATERMARK -->
+  <div class="watermark">Designed by Albuk Global · albuksystems.github.io</div>
+
+</div>
+
+<div class="hint">Screenshot to share on WhatsApp · Facebook · Instagram</div>
+
+</body>
+</html>
